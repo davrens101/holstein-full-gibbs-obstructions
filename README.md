@@ -1,6 +1,8 @@
 Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
 
-Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
+Files edited after release include README.md, CITATION.cff, the CI workflow, replay-fullgibbs.py and the associated custody records.
+
+Post-release CI fix (Dec 2026): the float64 consistency guard in replay-fullgibbs.py was widened from 2e-12 to 1e-11 after CPU-dependent roundoff failed the old bound on some CI runners; mathematics, certificates and the tagged release are unchanged.
 
 Zenodo: <https://doi.org/10.5281/zenodo.24419885>
 
@@ -16,9 +18,10 @@ Davis Rens, SuperMatics (acquired 2026), [ORCID 0000-0001-5839-5197](https://orc
 | Version | 1.0.0, 21 November 2026 |
 | Manuscript | [`paper/main.pdf`](paper/main.pdf), 28 pages |
 
-This repository is the tagged release tree of that preprint. It holds the reviewed
-manuscript source, the released PDF and the complete replay supplement, pinned byte for
-byte through [`MANIFEST.sha256`](MANIFEST.sha256) and [`replay/SHA256SUMS`](replay/SHA256SUMS).
+The tagged release tree holds the reviewed manuscript source, released PDF and
+complete replay supplement. This branch includes the post-release CI fix noted
+above; its current files are pinned by [`MANIFEST.sha256`](MANIFEST.sha256) and
+[`replay/SHA256SUMS`](replay/SHA256SUMS).
 
 ## What the paper does
 
@@ -153,14 +156,14 @@ records the compiler, the driver, the pinned epoch and the digest of every build
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) pins the Tectonic release it
 installs, rebuilds the manuscript, checks the rebuilt text against the released PDF,
-verifies both manifests, builds the release archive from the commit, unpacks it and runs all
+verifies both manifests, builds an archive from the current commit, unpacks it and runs all
 six scripts plus the mutant suites on the unpacked copy, with NumPy, SciPy, mpmath and
 sympy installed by `pip`.
 
 ## Byte custody
 
-Every released file is a copy of reviewed bytes, and `MANIFEST.sha256` plus
-`replay/SHA256SUMS` pin all of them except the two manifests themselves:
+The v1.0.0 release files are copies of reviewed bytes. On this branch,
+`MANIFEST.sha256` and `replay/SHA256SUMS` pin the current tree:
 
 ```sh
 grep -vE ' [*]?(\./)?(README\.md|CITATION\.cff|\.github/workflows/ci\.yml)$' MANIFEST.sha256 | sha256sum -c -

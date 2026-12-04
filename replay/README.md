@@ -1,10 +1,11 @@
 # Replay supplement
 
-Six standalone scripts reproduce every finite and exact-arithmetic claim used in
-the paper. Each is a byte copy of the script that was run during checking.
-`SHA256SUMS` in this directory lists the SHA-256 of every other file in it, and
-the hashes of the six scripts are repeated at the end of this file. None of the
-scripts imports another, and none reads any file outside this directory.
+Six standalone scripts reproduce finite and exact-arithmetic checks used in the
+paper. The tagged v1.0.0 release contains the byte copies run during checking.
+On the current branch, `replay-fullgibbs.py` has a post-release float64
+consistency-guard adjustment; the mathematics, certificates and tagged release
+are unchanged. `SHA256SUMS` lists the current directory's other files. None of
+the scripts imports another, and none reads any file outside this directory.
 
 | File | Paper section | What it checks |
 |---|---|---|
@@ -75,6 +76,6 @@ stated in the paper.
 f6bdf8413c11578e30e4f2eb8fda3eab6c40ce498543c43659a3433d1284f121  replay-vtail.py
 eb3ab217ca1804f0beaa1c91103871edbd36641a7849348092990ff429f03827  replay-cdw.py
 157ec0e6af5ea8d2e095a9bf71cc56f2acbfb14f4ef1000d11d6690d56fb331a  independent-cdw.py
-85d15542392bffd2d45f6bc9ee7480a7c082206fc1686b8c4fa5da8013d321b2  replay-fullgibbs.py
+f9736d7bdcf6988343f942d28eef342c0785451e0f69370c84b1629d60321fe0  replay-fullgibbs.py
 e412c7e3abd46e4da4cc528ee14d6feee8c0e4354795b1e7b094ca03ffd0f430  replay-valley.py
 ```

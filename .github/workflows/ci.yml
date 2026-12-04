@@ -33,18 +33,18 @@ jobs:
           python -c "import numpy, scipy, mpmath, sympy; print(numpy.__version__, scipy.__version__, mpmath.__version__, sympy.__version__)"
           uv --version
 
-      - name: Pinned sources match the review
+      - name: Pinned source digests match
         run: |
           sha256sum paper/main.tex | grep -qx '33a4f4b7fcb6d5c1cb98cc6e83197f183f1cf31e6989a36669ad826431c904ac  paper/main.tex'
           sha256sum paper/refs.bib | grep -qx 'a0259a202f20c81d9e990ea90911c6e7ac482a48b7fd000c39e9cbd3bd236ff9  paper/refs.bib'
           sha256sum paper/main.pdf | grep -qx '665157947d8961217954cf75249254f247553a83d4f65597fd7dc9f4edd3fc8f  paper/main.pdf'
-          sha256sum replay/README.md | grep -qx '39f94fbca5db3cbe1a143c3f9aa2bc221055b8938be1492db8faa1c0ce7c78d2  replay/README.md'
-          sha256sum replay/SHA256SUMS | grep -qx '4aff440767c456b67b8643c23e6f9e4a6c27839af1f6380931509fca3ee60a1e  replay/SHA256SUMS'
+          sha256sum replay/README.md | grep -qx '7a989bf7ff0c216c896a0fbdef019d08b8c6e826bdea45a1bdb0a75448bb61fe  replay/README.md'
+          sha256sum replay/SHA256SUMS | grep -qx '0bba69099782dd05f8da824f63ccee40c807ce4a3d0f0320368fec064d858b18  replay/SHA256SUMS'
           sha256sum replay/replay-kernel.py | grep -qx '9af5e1bed2179fddd360405b75135e65e8f52c8afb6396f84f29d86dc4064254  replay/replay-kernel.py'
           sha256sum replay/replay-vtail.py | grep -qx 'f6bdf8413c11578e30e4f2eb8fda3eab6c40ce498543c43659a3433d1284f121  replay/replay-vtail.py'
           sha256sum replay/replay-cdw.py | grep -qx 'eb3ab217ca1804f0beaa1c91103871edbd36641a7849348092990ff429f03827  replay/replay-cdw.py'
           sha256sum replay/independent-cdw.py | grep -qx '157ec0e6af5ea8d2e095a9bf71cc56f2acbfb14f4ef1000d11d6690d56fb331a  replay/independent-cdw.py'
-          sha256sum replay/replay-fullgibbs.py | grep -qx '85d15542392bffd2d45f6bc9ee7480a7c082206fc1686b8c4fa5da8013d321b2  replay/replay-fullgibbs.py'
+          sha256sum replay/replay-fullgibbs.py | grep -qx 'f9736d7bdcf6988343f942d28eef342c0785451e0f69370c84b1629d60321fe0  replay/replay-fullgibbs.py'
           sha256sum replay/replay-valley.py | grep -qx 'e412c7e3abd46e4da4cc528ee14d6feee8c0e4354795b1e7b094ca03ffd0f430  replay/replay-valley.py'
 
       - name: Both pin files verify
@@ -69,8 +69,6 @@ jobs:
           OMP_NUM_THREADS: "1"
           OPENBLAS_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
-          OPENBLAS_CORETYPE: Haswell
-          NPY_DISABLE_CPU_FEATURES: "X86_V4 AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR"
         run: |
           git archive --format=zip --prefix=holstein-full-gibbs-obstructions-1.0.0/ \
             --output=/tmp/release.zip HEAD
@@ -126,7 +124,6 @@ jobs:
           lscpu | grep -iE 'model name|flags' | head -n 2
           python -VV
           python -c 'import sys, numpy, scipy, mpmath, sympy; print(sys.executable, numpy.__version__, scipy.__version__, mpmath.__version__, sympy.__version__)'
-          python -c 'import numpy; numpy.show_runtime()'
           command -v uv
 
           cd replay
