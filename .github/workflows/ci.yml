@@ -69,6 +69,8 @@ jobs:
           OMP_NUM_THREADS: "1"
           OPENBLAS_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: "X86_V4 AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR"
         run: |
           git archive --format=zip --prefix=holstein-full-gibbs-obstructions-1.0.0/ \
             --output=/tmp/release.zip HEAD
@@ -124,6 +126,7 @@ jobs:
           lscpu | grep -iE 'model name|flags' | head -n 2
           python -VV
           python -c 'import sys, numpy, scipy, mpmath, sympy; print(sys.executable, numpy.__version__, scipy.__version__, mpmath.__version__, sympy.__version__)'
+          python -c 'import numpy; numpy.show_runtime()'
           command -v uv
 
           cd replay
