@@ -4,10 +4,10 @@ title: 'Replay supplement for Obstructions to lifting cold-phonon pairing bounds
 authors:
 - family-names: Rens
   given-names: Davis
-  affiliation: SuperMatics Inc.
+  affiliation: SuperMatics (acquired 2026)
   orcid: 'https://orcid.org/0000-0001-5839-5197'
 doi: 10.5281/zenodo.24419889
-url: https://supermatics.io/research/full-gibbs-pairing-obstructions
+url: https://doi.org/10.5281/zenodo.24419885
 version: 1.0.0
 date-released: 2026-11-21
 license: Apache-2.0
@@ -29,7 +29,7 @@ references:
   authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: 'https://orcid.org/0000-0001-5839-5197'
   year: 2026
   doi: 10.5281/zenodo.24419885
@@ -40,7 +40,7 @@ references:
   authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: 'https://orcid.org/0000-0001-5839-5197'
   year: 2026
   doi: 10.5281/zenodo.24415833
@@ -50,7 +50,7 @@ references:
   authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: 'https://orcid.org/0000-0001-5839-5197'
   year: 2026
   doi: 10.5281/zenodo.24414616
@@ -60,7 +60,7 @@ references:
   authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: 'https://orcid.org/0000-0001-5839-5197'
   year: 2026
   doi: 10.5281/zenodo.24410350
@@ -70,7 +70,7 @@ references:
   authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: 'https://orcid.org/0000-0001-5839-5197'
   year: 2026
   doi: 10.5281/zenodo.24384373
@@ -80,7 +80,7 @@ references:
   authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: 'https://orcid.org/0000-0001-5839-5197'
   year: 2026
   doi: 10.5281/zenodo.24374043
