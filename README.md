@@ -1,13 +1,16 @@
-Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
+# Obstructions to lifting cold-phonon pairing bounds to the full Gibbs state in the Holstein model
+
+Check why bounds proved for cold phonons do not directly carry over to the full Holstein Gibbs state.
+
+**Preprint, sole author: Davis Rens.**
+
+Zenodo: <https://doi.org/10.5281/zenodo.24419885>
+
+[Six supplement scripts and dependencies](#the-replay)
 
 Files edited after release include README.md, CITATION.cff, the CI workflow, replay-fullgibbs.py and the associated custody records.
 
 Post-release CI fix (Dec 2026): the float64 consistency guard in replay-fullgibbs.py was widened from 2e-12 to 1e-11 after CPU-dependent roundoff failed the old bound on some CI runners; mathematics, certificates and the tagged release are unchanged.
-
-Zenodo: <https://doi.org/10.5281/zenodo.24419885>
-
-# Obstructions to lifting cold-phonon pairing bounds to the full Gibbs state in the Holstein model
-Research record: [Obstructions to lifting cold-phonon pairing bounds to the full Gibbs state in the Holstein model](https://doi.org/10.5281/zenodo.24419885).
 
 Davis Rens, SuperMatics (acquired 2026), [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)
 
@@ -182,7 +185,6 @@ remaining files are licensed under the Apache License 2.0. The first lines of
 
 ## Review and AI assistance
 
-AI tools were used for drafting, calculation and checking under D. Rens' direction and
-review, and separate AI systems carried out independent reviews of the argument and of the
-replay scripts, whose comments led to several corrections. This preprint has not been peer
-reviewed.
+AI agents drafted code, proofs and manuscripts under my review; disclosed in each paper.
+Separate AI systems reviewed the argument and replay scripts, and their comments led
+to corrections. This preprint has not been peer reviewed.
