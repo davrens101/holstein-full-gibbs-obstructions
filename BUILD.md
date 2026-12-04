@@ -1,8 +1,10 @@
 # Build and verification record
 
-Version 1.0.0, 21 November 2026. This record covers the released bytes of this repository: the
+Version 1.0.0, 21 November 2026. This historical record covers the released bytes: the
 manuscript `paper/main.pdf`, its sources and the six replay scripts. Every digest below was computed
-on the released files themselves, and `MANIFEST.sha256` plus `replay/SHA256SUMS` pin the same bytes.
+on the released files themselves. On the current branch, the manifests instead pin the current
+tree, including the post-release float64 consistency-guard fix in `replay-fullgibbs.py`; the tagged
+release and the historical digests below are unchanged.
 
 ## Released bytes
 
@@ -92,7 +94,7 @@ references and no warning in the log, compares the rebuilt text with the release
 the PDF metadata and the disclosure sentence against the manuscript. The `replay` job installs
 NumPy, SciPy, mpmath, sympy and uv with `pip` (uv is what the kernel script's mutant driver uses to spawn
 its ten child processes), verifies both pin files, checks that `MANIFEST.sha256`
-lists every tracked file except itself, builds the release archive with `git archive` from the
+lists every tracked file except itself, builds an archive with `git archive` from the current
 commit, unpacks it and runs all six scripts plus the kernel, vtail, charge-order and valley mutant
 suites on the unpacked copy. Both jobs run Python 3.12, and the replay job requires each script to
 exit `0` with empty standard error and to print its documented closing line, so a script that
@@ -106,10 +108,11 @@ sha256sum -c MANIFEST.sha256
 ```
 
 `MANIFEST.sha256` lists every tracked file except itself; `replay/SHA256SUMS` lists the seven other
-files of the replay directory. Both lists were compared against the released tree with Python's
-`hashlib` and report zero mismatches, and the continuous-integration job reruns `sha256sum -c` on
-both. The deposited supplement archive is `git archive` of the release tag, so its members are
-exactly the files listed by `git ls-files` at that commit.
+files of the replay directory. The lists in the release were compared against the released tree
+with Python's `hashlib` and reported zero mismatches. The current lists pin the current branch,
+and continuous integration reruns `sha256sum -c` on both. The deposited supplement archive is
+`git archive` of the release tag, so its members are exactly the files listed by `git ls-files`
+at that commit.
 
 ## Custody notes
 
