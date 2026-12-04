@@ -76,6 +76,9 @@ jobs:
           grep -vE ' [*]?(\./)?(README\.md|CITATION\.cff|\.github/workflows/ci\.yml)$' MANIFEST.sha256 | sha256sum -c --strict -
           (cd replay && sha256sum -c --strict SHA256SUMS)
 
+          # Script stdout and stderr go to files; keep a separate channel for failures.
+          exec 3>&1
+
           show_logs() {
             echo "a command stopped; every captured file follows"
             for f in /tmp/*.out /tmp/*.err; do
@@ -86,8 +89,8 @@ jobs:
           }
           run() {
             python -B "$@" && return 0
-            echo "FAILED: python -B $*"
-            show_logs
+            echo "FAILED: python -B $*" >&3
+            show_logs >&3
             exit 1
           }
           no_stderr() { if [ -s "$1" ]; then echo "stderr from $2:"; cat "$1"; exit 1; fi; }
